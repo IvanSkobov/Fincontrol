@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Категории{% endblock %}
+{% block content %}
+<div class="py-4">
+    <h1>Категории</h1>
+    <a class="btn btn-primary mb-3" href="{% url 'categories:add' %}">Добавить категорию</a>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Тип</th>
+                    <th>Родитель</th>
+                    <th>Бюджет</th>
+                    <th>Лимит</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td>{{ cat.id }}</td>
+                    <td>{{ cat.name }}</td>
+                    <td>{% if cat.kind == 'expense' %}Расход{% elif cat.kind == 'income' %}Доход{% else %}Оба{% endif %}</td>
+                    <td>{{ cat.parent }}</td>
+                    <td>{{ cat.budget_monthly|default:'—' }}</td>
+                    <td>{{ cat.limit_monthly|default:'—' }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'categories:edit' cat.id %}">Изменить</a>
+                        <a class="btn btn-sm btn-outline-danger" href="{% url 'categories:delete' cat.id %}">Удалить</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-muted text-center">Нет категорий</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

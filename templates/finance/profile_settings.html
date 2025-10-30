@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Настройки уведомлений{% endblock %}
+{% block content %}
+<div class="py-4 col-lg-6 mx-auto">
+    <h1 class="mb-4">Настройки уведомлений</h1>
+    {% if messages %}
+        {% for m in messages %}
+            <div class="alert alert-success">{{ m }}</div>
+        {% endfor %}
+    {% endif %}
+    <form method="post" class="card p-3 shadow-sm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 my-2">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="/" class="btn btn-outline-secondary">Назад</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

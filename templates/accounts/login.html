@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div>
+    <h1 class="mb-4">Вход</h1>
+    <p class="text-muted">Введите ваш Email в поле имени пользователя.</p>
+    <form method="post" class="card p-3 shadow-sm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Войти</button>
+            <a class="btn btn-outline-secondary" href="{% url 'accounts:signup' %}">Регистрация</a>
+        </div>
+    </form>
+{% endblock %}
+
