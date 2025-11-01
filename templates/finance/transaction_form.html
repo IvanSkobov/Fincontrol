@@ -13,13 +13,27 @@
 </div>
 <script>
   // Переключатель списка категорий по типу операции: при смене "Тип" перезагрузим страницу с параметром ?type=
+  // Также сохраняем значения полей amount и date при перезагрузке страницы
   (function() {
     const typeField = document.getElementById('id_type');
+    const amountField = document.getElementById('id_amount');
+    const dateField = document.getElementById('id_date');
+    
     if (!typeField) return;
+    
     typeField.addEventListener('change', function() {
-      const val = this.value; // 'income' | 'expense'
+      const typeVal = this.value; // 'income' | 'expense'
       const url = new URL(window.location.href);
-      url.searchParams.set('type', val);
+      url.searchParams.set('type', typeVal);
+      
+      // Сохраняем значения полей amount и date перед перезагрузкой
+      if (amountField && amountField.value) {
+        url.searchParams.set('amount', amountField.value);
+      }
+      if (dateField && dateField.value) {
+        url.searchParams.set('date', dateField.value);
+      }
+      
       window.location.href = url.toString();
     });
   })();

@@ -6,10 +6,17 @@ from .models import Category
 class TransactionForm(forms.ModelForm):
     class Meta:
         model = Transaction
-        fields = ["amount", "date", "type", "category", "description"]
+        fields = ["type", "amount", "date", "category", "description"]
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"}),
             "description": forms.Textarea(attrs={"rows": 3}),
+        }
+        labels = {
+            "type": "Тип",
+            "amount": "Сумма",
+            "date": "Дата",
+            "category": "Категория",
+            "description": "Описание",
         }
 
     def __init__(self, *args, **kwargs):
@@ -28,8 +35,6 @@ class TransactionForm(forms.ModelForm):
         else:
             kind_filter = ['expense', 'both']
         qs = Category.objects.filter(kind__in=kind_filter)
-        # (опционально) Фильтрация по user, если у вас многопользовательская модель
-        if user and Category.objects.filter(user=user).exists():
-            qs = qs.filter(user=user)
+        # Категории общие для всех пользователей, фильтрация по user не требуется
         self.fields['category'].queryset = qs
 

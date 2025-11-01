@@ -64,7 +64,7 @@ def get_ai_advice(user, start, end):
 @login_required
 def add_transaction(request):
     if request.method == "POST":
-        form = TransactionForm(request.POST)
+        form = TransactionForm(request.POST, user=request.user)
         if form.is_valid():
             transaction = form.save(commit=False)
             transaction.user = request.user
@@ -72,9 +72,18 @@ def add_transaction(request):
             return redirect("transactions:add")
     else:
         # Поддержка предварительной фильтрации категорий по типу из query (?type=income|expense)
+        # И сохранение значений amount и date при перезагрузке страницы
+        initial = {}
         initial_type = request.GET.get("type")
-        initial = {"type": initial_type} if initial_type in {Transaction.INCOME, Transaction.EXPENSE} else None
-        form = TransactionForm(initial=initial)
+        if initial_type in {Transaction.INCOME, Transaction.EXPENSE}:
+            initial["type"] = initial_type
+        initial_amount = request.GET.get("amount")
+        if initial_amount:
+            initial["amount"] = initial_amount
+        initial_date = request.GET.get("date")
+        if initial_date:
+            initial["date"] = initial_date
+        form = TransactionForm(initial=initial if initial else None, user=request.user)
     return render(request, "finance/transaction_form.html", {"form": form, "title": _("Добавить операцию")})
 
 
